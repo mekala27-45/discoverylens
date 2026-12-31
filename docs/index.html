@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>discoverylens live demo</title>
+<style>
+:root{--ink:#17203a;--muted:#5a6480;--card:#fff;--line:#e4e8f5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#f4f6fc}
+.hero{background:linear-gradient(125deg,#1e1b4b,#155e75 55%,#b45309);color:#fff;padding:3rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(251,191,36,.28);right:-90px;top:-120px;filter:blur(8px)}
+.hero h1{margin:0;font-size:2.6rem;letter-spacing:-.02em}.hero p{max-width:42rem;opacity:.92;line-height:1.55}
+.wrap{max-width:66rem;margin:-3rem auto 3rem;padding:0 1rem;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;box-shadow:0 10px 28px rgba(23,32,58,.10)}
+.stat b{font-size:1.7rem;display:block}.stat span{color:var(--muted);font-size:.85rem}
+h2{margin:2.2rem 0 .8rem}.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;cursor:pointer;font:inherit}
+button[aria-pressed="true"]{background:#1e1b4b;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;box-shadow:0 6px 18px rgba(23,32,58,.06)}
+.card h3{margin:.1rem 0;text-transform:capitalize}.score{font-size:1.5rem;font-weight:700;color:#155e75}
+.bar{height:.55rem;background:#e8ecf7;border-radius:99px;overflow:hidden;margin:.6rem 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#155e75,#f59e0b);border-radius:99px;transition:width .8s ease}
+.meta{color:var(--muted);font-size:.86rem;line-height:1.5}
+blockquote{margin:.7rem 0 0;padding:.6rem .8rem;background:#f8f9fe;border-left:3px solid #f59e0b;border-radius:8px;font-size:.9rem;line-height:1.45}
+blockquote footer{color:var(--muted);font-size:.78rem;margin-top:.35rem}
+.pill{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:.15rem .6rem;font-size:.76rem;font-weight:600}
+.sat{display:flex;align-items:flex-end;gap:.5rem;height:8rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem}
+.sat div{flex:1;background:linear-gradient(180deg,#155e75,#1e1b4b);border-radius:8px 8px 0 0;min-height:8%;position:relative}
+.sat span{position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--muted)}
+footer.page{text-align:center;color:var(--muted);padding:2rem 1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>discoverylens</h1>
+<p>Discovery interviews in, ranked opportunities out. Pain themes scored by reach, intensity, workaround proof, and willingness to pay, with the quote behind every number.</p>
+</header>
+<main class="wrap">
+<section class="stats" aria-label="Sample summary">
+<div class="stat"><b>8</b><span>participants</span></div>
+<div class="stat"><b>3</b><span>segments</span></div>
+<div class="stat"><b>73.5</b><span>top opportunity, reporting</span></div>
+<div class="stat"><b>$200</b><span>median stated pay, monthly</span></div>
+<div class="stat"><b>6</b><span>workarounds named</span></div>
+<div class="stat"><b>2</b><span>contradictions flagged</span></div>
+</section>
+<h2>Opportunity ranking</h2>
+<div class="filters" role="group" aria-label="Filter themes by segment">
+<button aria-pressed="true" data-seg="all">All segments</button>
+<button aria-pressed="false" data-seg="operations">Operations</button>
+<button aria-pressed="false" data-seg="sales">Sales</button>
+<button aria-pressed="false" data-seg="finance">Finance</button>
+</div>
+<p class="meta" aria-live="polite" id="status"></p>
+<section class="grid" id="themes"></section>
+<h2>Contradictions to check before acting</h2>
+<section class="grid">
+<article class="card"><span class="pill">mixed evidence</span><h3>search</h3>
+<p class="meta">Operations praise the filter as easy. Sales cannot find accounts and call it broken. Segment split decides whether this is a sales data problem or a search problem.</p></article>
+<article class="card"><span class="pill">mixed evidence</span><h3>onboarding</h3>
+<p class="meta">One coordinator loses the first week training new hires. A support lead calls getting started smooth. Check cohort and role before funding an onboarding rebuild.</p></article>
+</section>
+<h2>Jobs to be done</h2>
+<section class="grid">
+<article class="card"><h3>Week end reporting</h3><p class="meta">When the week ends, export the report so leadership sees the metrics without a spreadsheet workaround. P01, operations.</p></article>
+<article class="card"><h3>Closed deal sync</h3><p class="meta">When a deal closes, sync it to Salesforce so finance sees it the same day. P03, sales.</p></article>
+<article class="card"><h3>Invoice audit</h3><p class="meta">When invoices close, get the billing report to audit pricing without a manual spreadsheet. P05, finance.</p></article>
+</section>
+<h2>Theme saturation by interview</h2>
+<div class="sat" role="img" aria-label="Cumulative themes reach 10 of 10 by the seventh interview">
+<div style="height:20%"><span>2</span></div><div style="height:40%"><span>4</span></div>
+<div style="height:50%"><span>5</span></div><div style="height:60%"><span>6</span></div>
+<div style="height:80%"><span>8</span></div><div style="height:90%"><span>9</span></div>
+<div style="height:100%"><span>10</span></div><div style="height:100%"><span>10</span></div>
+</div>
+<p class="meta">All 10 themes surfaced by interview seven. The eighth added evidence, not new themes.</p>
+</main>
+<footer class="page">Sample data from the bundled demo run. <a href="https://github.com/mekala27-45/discoverylens">Repository</a></footer>
+<script>
+const themes=[
+{name:"reporting",score:73.5,people:"7 of 8 participants",mentions:10,work:5,pay:2,segs:["operations","sales","finance"],quote:"Reporting is painful. I waste hours every day copying numbers into a spreadsheet manually.",who:"P01, operations"},
+{name:"automation",score:67.1,people:"5 of 8 participants",mentions:7,work:5,pay:0,segs:["operations","finance"],quote:"Automation would help. Manual reminder steps waste hours every day.",who:"P07, operations"},
+{name:"integrations",score:47.9,people:"1 of 8 participants",mentions:3,work:1,pay:1,segs:["sales"],quote:"The integration sync is broken and I copy paste into a spreadsheet workaround.",who:"P03, sales"},
+{name:"pricing",score:46.8,people:"2 of 8 participants",mentions:3,work:1,pay:2,segs:["finance","sales"],quote:"Pricing is expensive and the invoice never explains the cost.",who:"P05, finance"},
+{name:"trust",score:40.1,people:"2 of 8 participants",mentions:3,work:1,pay:1,segs:["finance"],quote:"Audit permissions are confusing. Access control evidence is missing, which is a blocker.",who:"P06, finance"},
+{name:"search",score:36.0,people:"2 of 8 participants",mentions:2,work:0,pay:0,segs:["operations","sales"],quote:"Search is broken. I cannot find accounts and the filter is confusing.",who:"P04, sales"},
+{name:"collaboration",score:33.1,people:"2 of 8 participants",mentions:3,work:0,pay:0,segs:["sales"],quote:"Approvals and handoff comments get lost, so collaboration is difficult.",who:"P04, sales"},
+{name:"support",score:31.0,people:"1 of 8 participants",mentions:1,work:0,pay:0,segs:["operations"],quote:"Support ticket response time is painful. Documentation is missing.",who:"P07, operations"},
+{name:"onboarding",score:25.3,people:"2 of 8 participants",mentions:2,work:0,pay:0,segs:["operations"],quote:"Onboarding new hires is difficult. Training new staff takes the whole first week.",who:"P02, operations"},
+{name:"performance",score:24.9,people:"1 of 8 participants",mentions:1,work:0,pay:0,segs:["finance"],quote:"The report export is slow and loading times out.",who:"P06, finance"}];
+const box=document.getElementById("themes"),status=document.getElementById("status");
+function render(seg){
+  const rows=themes.filter(t=>seg==="all"||t.segs.includes(seg));
+  box.innerHTML=rows.map(t=>`<article class="card"><h3>${t.name}</h3>
+  <div class="score">${t.score}</div><div class="bar"><i style="width:${t.score}%"></i></div>
+  <p class="meta">${t.people} · ${t.mentions} mentions · ${t.work} workarounds · ${t.pay} pay signals</p>
+  <blockquote>${t.quote}<footer>${t.who}</footer></blockquote></article>`).join("");
+  status.textContent=rows.length+" themes shown"+(seg==="all"?" across all segments":" for "+seg)+".";
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true");render(b.dataset.seg);
+}));
+render("all");
+</script>
+</body>
+</html>

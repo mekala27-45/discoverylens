@@ -1,0 +1,4 @@
+Participant: P1 | Segment: operations
+Reporting is painful. I waste hours every day.
+Participant: P2 | Segment: finance
+Pricing is expensive and the invoice is confusing.
